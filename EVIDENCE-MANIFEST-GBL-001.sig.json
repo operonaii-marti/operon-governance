@@ -1,0 +1,7 @@
+{
+  "alg": "Ed25519",
+  "key_id": "operon-evidence-ab177e8b0fc1d3eb",
+  "manifest_hash": "6f69e5fcafb3dd6ddcfd55c02fa6ee61d75732277bd3042d7f8dd124d8dcacc8",
+  "signature_b64": "k1TNQaP7s/gDPD8+B+vSmgjeN5YpdtF7f86vVPXMMc2/kTXvRyR9WnDgqL+e2R3EydiK5jEc/nIajNphb2UkCQ==",
+  "signed_at": "2026-12-19T23:59:01.566Z"
+}
