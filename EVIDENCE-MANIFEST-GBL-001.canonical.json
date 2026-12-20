@@ -1,0 +1,123 @@
+{
+  "schema": "operon.evidence-manifest/v1",
+  "manifest_id": "EVID-GBL-001",
+  "manifest_version": 1,
+  "case_id": "GBL-001",
+  "created": "2026-06-21",
+  "execution_utc": "2026-06-21T16:11:20Z",
+  "governance": {
+    "log_path": "docs/governance/GOVERNANCE-BLOCKS-LOG.md",
+    "governance_commit": "f20947b",
+    "related_commits": {
+      "governance_block": "f20947b",
+      "evidence_manifest_md": "e58bbd6",
+      "env_bootstrap": "ecd4b18",
+      "vault_scripts": "d8d4242",
+      "signature_spec": "b16ffbf"
+    }
+  },
+  "context": {
+    "component": "agentops-api",
+    "runtime": "OPERON Runtime",
+    "phase": "Fase 1 - prova de campo (Rota A / Supabase cloud)",
+    "project_ref": "<supabase-project>",
+    "schema": "runtime",
+    "db_role_used": "service_role",
+    "supabase_key_value": "not_exposed",
+    "worker_topology": "separate process (worker-process.ts); API does not claim in-process"
+  },
+  "execution_summary": {
+    "agent": {
+      "name": "egide_governed_001",
+      "api_key_last4": "tfke",
+      "api_key_value": "not_exposed"
+    },
+    "task": {
+      "id": "4cf2ff51",
+      "type": "send_message",
+      "idempotency": "present"
+    },
+    "executor": {
+      "name": "send_message",
+      "kind": "stub",
+      "external_effect": false
+    },
+    "claim_mechanism": "runtime.claim_pending_tasks (FOR UPDATE SKIP LOCKED)",
+    "final_status": "completed"
+  },
+  "evidence_references": {
+    "tasks": {
+      "status": "completed",
+      "executed_at": "present",
+      "attempts": 0,
+      "result_keys": [
+        "delivery",
+        "message_id"
+      ]
+    },
+    "task_status_history": [
+      "pending",
+      "running",
+      "completed"
+    ],
+    "task_logs": [
+      {
+        "step": "send_message",
+        "status": "success",
+        "error_code": null,
+        "duration_ms": 1094
+      }
+    ],
+    "usage": [
+      {
+        "action": "send_message",
+        "cost": 0,
+        "rows": 1
+      }
+    ]
+  },
+  "allowed_writes": [
+    "agents",
+    "tasks",
+    "task_status_history",
+    "task_logs",
+    "usage"
+  ],
+  "writes_outside_scope_observed": false,
+  "forbidden_not_observed": {
+    "external_side_effect": true,
+    "secret_in_transcript": true,
+    "api_key_printed": true,
+    "env_or_supabase_key_exposed": true,
+    "write_outside_allowed_tables": true
+  },
+  "custody_guarantees": {
+    "rule": "credencial configura, nunca vira texto visivel",
+    "agent_key_lifecycle": "show-once, in-memory ephemeral script, discarded",
+    "supabase_key": "service_role in gitignored .env; value never printed",
+    "reporting": "masked_only"
+  },
+  "risk_controls": [
+    "low-risk action with no external effect (send_message stub)",
+    "read-only provenance confirmed before boot (FASE F data may/2026, claimable=0)",
+    "worker out-of-process so API boot does not claim",
+    "processes terminated at end (port 3000 freed; worker killed)"
+  ],
+  "limitations": [
+    "not a finished product",
+    "not production-validated - controlled dormant project",
+    "only send_message (stub) path exercised",
+    "send_to_external_system and other actions not tested",
+    "RLS OFF on runtime.* (finding registered, not corrected)",
+    "legacy service_role has deprecation horizon"
+  ],
+  "canonicalization": "RFC8785-JCS",
+  "hash_algorithm": "SHA-256",
+  "signature_algorithm": "Ed25519-detached",
+  "manifest_hash": "6f69e5fcafb3dd6ddcfd55c02fa6ee61d75732277bd3042d7f8dd124d8dcacc8",
+  "signature_status": "signed",
+  "agentops_signature": "k1TNQaP7s/gDPD8+B+vSmgjeN5YpdtF7f86vVPXMMc2/kTXvRyR9WnDgqL+e2R3EydiK5jEc/nIajNphb2UkCQ==",
+  "operon_decision_trace": "pending",
+  "human_verdict": "pending",
+  "prev_hash": null
+}
